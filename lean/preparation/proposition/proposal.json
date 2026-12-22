@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "cubic graph",
+      "id": "cubic",
+      "lean_fragment": "G.IsRegularOfDegree 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3-connected",
+      "id": "order",
+      "lean_fragment": "3 < Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3-connected",
+      "id": "cut",
+      "lean_fragment": "(∀ X : Finset V, X.card ≤ 2 → (G.induce (↑X : Set V)ᶜ).Connected)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\gamma(G)",
+      "id": "dom",
+      "lean_fragment": "(∀ v : V, v ∉ D → ∃ u ∈ D, G.Adj v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\gamma(G) \\le \\lceil |G|/3 \\rceil",
+      "id": "limit",
+      "lean_fragment": "3 * D.card ≤ Fintype.card V + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f3cf04e6075265a0246731e8a6b8788bdeb8efa",
+  "reading": {
+    "en": {
+      "contribution": "The question includes graphs with short cycles, where the recent large-girth theorem leaves a gap.",
+      "credit": "The Garden post credits Bruce A. Reed. Reed’s older conjecture required only connectivity. Cheng, Shen and Zhang discuss counterexamples to that version and handle graphs of girth at least six. The vertex deletion convention follows @ishaanzee. This statement uses an integer bound on the size of a dominating set.",
+      "motivation": "Can excluding small vertex cuts restore the proposed bound on domination?",
+      "statement": "Does every finite simple $3$-connected cubic graph on $n$ vertices have a dominating set of size at most $\\lceil n/3\\rceil$?",
+      "title": "Domination in three-connected cubic graphs"
+    },
+    "zh": {
+      "contribution": "这个问题包括含短圈的图，补充了近期大围长定理没有覆盖的情形。",
+      "credit": "原帖署名为 Bruce A. Reed。Reed 早先的猜想只要求连通。Cheng、Shen 和 Zhang 介绍了早期版本的反例，并处理了围长至少为六的情形。删点定义沿用 @ishaanzee 的约定，题面用整数不等式表示支配集大小的上界。",
+      "motivation": "排除小的顶点割集后，原先猜想的支配数上界能否成立？",
+      "statement": "任给一个有 $n$ 个顶点的有限三连通三正则简单图，是否都能找到大小至多为 $\\lceil n/3\\rceil$ 的支配集？",
+      "title": "三连通三正则图的支配数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-013623-A6AC-DominationInThreeConnectedCubicGraphs",
+  "review_scope": {
+    "boundary_cases": "Deleting no vertices must leave a connected graph. The minimum order is four. Triangles and cycles of lengths four and five are allowed.",
+    "correspondence": {
+      "conclusion": "There exists a dominating set whose size multiplied by three is at most the order plus two.",
+      "correspondence": "The integer inequality is equivalent to the ceiling bound for all three residues of the order modulo three. Existence suffices because the domination number is a minimum.",
+      "definitions": "The induced graph on the complement of X is the result of deleting X. The quantified finite set D dominates every outside vertex.",
+      "hypotheses": "Every vertex has degree three. There are at least four vertices, and deleting any set of at most two vertices leaves a connected graph. Every vertex outside a dominating set has a neighbor in it.",
+      "reviewer": "site-review-QHBPTZcsJyFlS7kDHWy6NwOYVJVY-y0yHR2BpPysm08",
+      "scope": "Vertex deletion expresses vertex connectivity. There is no restriction on girth or any independence condition on the dominating set.",
+      "source_statement": "Does every finite simple $3$-connected cubic graph on $n$ vertices have a dominating set of size at most $\\lceil n/3\\rceil$?"
+    },
+    "dependencies": "Mathlib SimpleGraph, IsRegularOfDegree, induce, Connected, Fintype and Finset.",
+    "domains": "Finite simple undirected cubic graphs with vertex connectivity at least three.",
+    "nonvacuity": "The complete graph on four vertices fits the hypotheses and one vertex dominates it.",
+    "preparer": "site-publication-2f3cf04e6075265a0246731e8a6b8788bdeb8efa",
+    "reviewer": "site-review-QHBPTZcsJyFlS7kDHWy6NwOYVJVY-y0yHR2BpPysm08",
+    "source_sha256": "bb60575c54af9de1a97f1e53cc371383c3e6ef88be0d77a2a9f4342fe0fa842c",
+    "target_digest": "25859a64cd5d34bf2802670d0f43b91d725bdb4098a827287992092a3db608a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruce A. Reed"
+    ],
+    "locator": "Open Problem Garden 37038, Problem",
+    "path": "README.md",
+    "prior_credit": "The Garden post credits Bruce A. Reed. Reed’s older conjecture required only connectivity. Cheng, Shen and Zhang discuss counterexamples to that version and handle graphs of girth at least six. The vertex deletion convention follows @ishaanzee. This statement uses an integer bound on the size of a dominating set.",
+    "revision": "2f3cf04e6075265a0246731e8a6b8788bdeb8efa",
+    "sha256": "bb60575c54af9de1a97f1e53cc371383c3e6ef88be0d77a2a9f4342fe0fa842c"
+  },
+  "source_digest": "bb60575c54af9de1a97f1e53cc371383c3e6ef88be0d77a2a9f4342fe0fa842c",
+  "sources": {
+    "README.md": {
+      "sha256": "bb60575c54af9de1a97f1e53cc371383c3e6ef88be0d77a2a9f4342fe0fa842c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsRegularOfDegree 3 → 3 < Fintype.card V →\n    (∀ X : Finset V, X.card ≤ 2 → (G.induce (↑X : Set V)ᶜ).Connected) →\n    ∃ D : Finset V, (∀ v : V, v ∉ D → ∃ u ∈ D, G.Adj v u) ∧\n      3 * D.card ≤ Fintype.card V + 2\n",
+    "state": "preparing",
+    "target_digest": "25859a64cd5d34bf2802670d0f43b91d725bdb4098a827287992092a3db608a4"
+  },
+  "target_id": "proposition"
+}
