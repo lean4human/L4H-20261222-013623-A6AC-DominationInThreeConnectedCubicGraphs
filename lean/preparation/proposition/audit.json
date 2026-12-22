@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cubic graphs have even order by the handshake lemma, so the orders are four, six, eight and so on. The smallest case is the complete graph on four vertices, which is three-regular, so the degree clause keeps the minimal order.",
+      "clause": "cubic",
+      "conclusion": "The clause has no conclusion of its own. It restricts the universally quantified graph so that the domination bound of the limit clause is asserted only for cubic graphs, as in the source.",
+      "definitions": "Cubic means every vertex has degree three. IsRegularOfDegree 3 says that every vertex has degree exactly three, computed from the finite neighbour set given by the Fintype and decidable adjacency instances. This is the same definition.",
+      "dependencies": "It uses only the Mathlib definition IsRegularOfDegree from the SimpleGraph library, imported through Mathlib.Combinatorics.SimpleGraph.Finite. It elaborated at Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The clause carries only three-regularity. It adds no bipartiteness, planarity, girth or Hamiltonicity condition, so it excludes no cubic graph that the source allows.",
+      "nonvacuity": "The complete graph on four vertices, the triangular prism, the cube and the Petersen graph are three-regular. So this hypothesis is satisfiable together with the connectivity clauses.",
+      "quantifiers": "The source quantifies over every 3-connected cubic graph. The target quantifies over every vertex type with a Fintype instance, every simple graph on it and every decidable adjacency relation. Up to isomorphism this ranges over all finite simple graphs, and the degree hypothesis is then imposed.",
+      "scope_and_credit": "The cubic condition comes from the Problem block of Open Problem Garden node 37038, whose page credits Bruce A. Reed. The Lean phrasing follows the pinned Open Math Agents file, which the credit acknowledges. No agent is named as an author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum order four is allowed, since the complete graph on four vertices has four vertices and four exceeds three. Every cubic graph has even order, so the next cases are six and eight.",
+      "clause": "order",
+      "conclusion": "The clause has no conclusion of its own. It ensures that deleting at most two vertices leaves a nonempty graph. Mathlib's Connected needs that, so the cut clause is meaningful.",
+      "definitions": "A graph is k-connected when it has more than k vertices and stays connected after deleting fewer than k vertices. For k equal to three the size part says the order exceeds three. This is the clause, and it matches line 29 of the pinned Open Math Agents file.",
+      "dependencies": "It uses Fintype.card and the strict order on natural numbers, both from Lean and Mathlib core. There is no further dependency.",
+      "hypotheses": "The hypothesis is that the vertex count exceeds three. No simple cubic graph has fewer than four vertices, so with the degree clause this removes no graph that the source admits. It still matches the textbook definition.",
+      "nonvacuity": "The complete graph on four vertices satisfies this clause together with the degree and cut clauses, so the combined hypotheses are satisfiable.",
+      "quantifiers": "The clause applies to the same universally quantified graph. It states that the vertex type has more than three elements, a single numeric hypothesis with no further quantifier.",
+      "scope_and_credit": "The size part of 3-connectivity is implicit in the Garden term 3-connected. The convention is the one in lines 18 and 19 of the Open Math Agents file credited to @ishaanzee, which the point's credit acknowledges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the complete graph on four vertices, deleting two vertices leaves one edge, which is connected. Deleting at most two vertices from four or more always leaves at least two vertices, so the nonemptiness part of Connected never fails.",
+      "clause": "cut",
+      "conclusion": "The clause draws no conclusion. In cubic graphs vertex and edge connectivity coincide, so it also agrees with the edge reading. Either way the hypothesis is the 3-connectivity of the source.",
+      "definitions": "The induced graph on the complement of X is exactly the graph left after deleting X. Mathlib's Connected means preconnected and nonempty. Deleting fewer than three vertices is the same as deleting at most two, as in the source notion of 3-connected.",
+      "dependencies": "It uses SimpleGraph.induce, the coercion of a Finset to a Set, set complement and SimpleGraph.Connected from Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected. All of these elaborated without errors.",
+      "hypotheses": "With X empty the clause says the whole graph is connected. With X of size one or two it forbids cut vertices and two-vertex separators. These are exactly the conditions of vertex 3-connectivity, with no edge-connectivity substitute.",
+      "nonvacuity": "The complete graph on four vertices, the cube and the Petersen graph are 3-connected cubic graphs. So is every prism over a cycle of length at least three, so the hypothesis holds at infinitely many orders.",
+      "quantifiers": "The clause quantifies over every finite vertex set X with at most two elements, including the empty set. It requires the graph induced on the complement of X to be connected. This is the universal quantifier over small separators in the definition.",
+      "scope_and_credit": "This is the vertex-deletion convention of the Open Math Agents statement credited to @ishaanzee, lines 18, 19 and 29, which the point credits. Its use matches the unqualified Garden term 3-connected.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole vertex set always dominates, so the clause alone is never false. A single vertex dominates the complete graph on four vertices. The empty set dominates only the empty graph, which the order clause excludes.",
+      "clause": "dom",
+      "conclusion": "Together with the limit clause it asserts that some dominating set is small. Gamma of G is the minimum size of a dominating set, so the existence of such a set is equivalent to gamma of G obeying the same bound.",
+      "definitions": "A set D dominates when each vertex lies in D or has a neighbour in D. The clause says each vertex not in D has a neighbour in D. This is logically the same as the disjunction in line 33 of the Open Math Agents file.",
+      "dependencies": "It uses only Finset membership and SimpleGraph.Adj. Decidable adjacency is supplied by the binder but the statement does not need it, so the clause has no hidden dependency.",
+      "hypotheses": "D is any finite vertex set, with no independence, connectivity or total-domination requirement. Vertices of D need no neighbour in D, so this is ordinary domination, the gamma of the source.",
+      "nonvacuity": "The predicate is satisfiable for every graph, for instance by the full vertex set, so the content of the target lies in the size bound. A single vertex dominates the complete graph on four vertices.",
+      "quantifiers": "The conclusion is existential in a finite vertex set D. Inside it, every vertex v outside D needs some vertex u in D adjacent to v. The order exists D, then for all v, then exists u, is the definition of a dominating set.",
+      "scope_and_credit": "The notion is the gamma of the Garden Problem and the definition recalled on page 1 of KSV. The point's credit states the integer formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order four the bound allows two vertices, and the complete graph on four vertices needs one. For order six the bound is two and for order eight it is three, so the ceiling is applied correctly at each even order.",
+      "clause": "limit",
+      "conclusion": "The target concludes that some dominating set has size at most the ceiling of one third of the order. This is gamma of G at most that ceiling, the affirmative answer to the Garden question.",
+      "definitions": "The source bound is the ceiling of the order divided by three. For natural numbers d and n, three times d is at most n plus two exactly when d is at most the floor of the sum of n and two divided by three, which I checked with omega in Lean for this round. That floor is the ceiling of n over three.",
+      "dependencies": "It uses only natural-number multiplication, addition and order, with Finset.card and Fintype.card. The equivalence with the natural division in the Open Math Agents file was checked with omega.",
+      "hypotheses": "No hypothesis is added. The integer inequality matches the ceiling for all three residues of the order modulo three, so no order is treated differently from the source.",
+      "nonvacuity": "The conclusion is not trivially true. The 2-connected cubic graphs of Kelmans and of Stodolsky violate it, so it has content once connectivity drops. It holds with room to spare in the complete graph on four vertices.",
+      "quantifiers": "The bound applies to the single set D chosen by the existential quantifier and to the order of the same graph, with no extra quantifier or constant.",
+      "scope_and_credit": "The bound is the one in the Garden Problem, credited there to Bruce A. Reed. The credit discloses the integer form. The reading correctly notes Reed's earlier connected conjecture and its counterexamples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e013e07520361602c3158053fddfd86f45c385d55200a54dd7208ec40f98695",
+  "repository": "lean4human/L4H-20261222-013623-A6AC-DominationInThreeConnectedCubicGraphs",
+  "reviewer_operation": "site-review-QHBPTZcsJyFlS7kDHWy6NwOYVJVY-y0yHR2BpPysm08",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the whole Problem sentence. Cubic is the degree condition. Order and cut together give 3-connectivity in the vertex-deletion sense: at least four vertices and no separating set of at most two vertices. Dom is the dominating-set predicate behind gamma of G. Limit is the bound by the ceiling of one third of the order, written as an integer inequality. Nothing in the question is left out and nothing is added.",
+  "source_digest": "bb60575c54af9de1a97f1e53cc371383c3e6ef88be0d77a2a9f4342fe0fa842c",
+  "target_id": "proposition"
+}
