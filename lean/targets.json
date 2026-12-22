@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-013623-A6AC-DominationInThreeConnectedCubicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "25859a64cd5d34bf2802670d0f43b91d725bdb4098a827287992092a3db608a4",
+      "source": {
+        "revision": "2f3cf04e6075265a0246731e8a6b8788bdeb8efa",
+        "path": "README.md",
+        "sha256": "bb60575c54af9de1a97f1e53cc371383c3e6ef88be0d77a2a9f4342fe0fa842c",
+        "authors": [
+          "Bruce A. Reed"
+        ],
+        "locator": "Open Problem Garden 37038, Problem",
+        "prior_credit": "The Garden post credits Bruce A. Reed. Reed’s older conjecture required only connectivity. Cheng, Shen and Zhang discuss counterexamples to that version and handle graphs of girth at least six. The vertex deletion convention follows @ishaanzee. This statement uses an integer bound on the size of a dominating set."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every finite simple $3$-connected cubic graph on $n$ vertices have a dominating set of size at most $\\lceil n/3\\rceil$?",
+          "title": "Domination in three-connected cubic graphs",
+          "value": "The question includes graphs with short cycles, where the recent large-girth theorem leaves a gap."
+        },
+        "zh": {
+          "statement": "任给一个有 $n$ 个顶点的有限三连通三正则简单图，是否都能找到大小至多为 $\\lceil n/3\\rceil$ 的支配集？",
+          "title": "三连通三正则图的支配数上界",
+          "value": "这个问题包括含短圈的图，补充了近期大围长定理没有覆盖的情形。"
+        }
+      }
+    }
+  }
 }
